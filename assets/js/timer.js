@@ -1,115 +1,70 @@
-var secondsRemaining;
-var intervalHandle;
+const startButton = document.getElementById("start");
+const countdown = document.getElementById("countdown");
+const phase = document.getElementById("phase");
+const time = document.getElementById("time");
+const promptDialog = document.getElementById("prompt");
+const promptTitle = document.getElementById("prompt-title");
+const nextButton = document.getElementById("next");
+
+const focus = {
+  label: "Focus",
+  minutes: 52,
+  done: "Take a break!",
+  alarm: document.getElementById("focus-alarm"),
+};
+const rest = {
+  label: "Break",
+  minutes: 17,
+  done: "Back to work!",
+  alarm: document.getElementById("break-alarm"),
+};
+
+let session = focus;
+let deadline;
+let interval;
 
 function tick() {
-    var timeDisplay = document.getElementById('time');
+  const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  const minutes = Math.floor(remaining / 60);
+  const seconds = String(remaining % 60).padStart(2, "0");
+  time.textContent = `${minutes}:${seconds}`;
 
-    var min = Math.floor(secondsRemaining / 60);
-    var sec = secondsRemaining - (min * 60);
-
-    if (sec < 10) {
-        sec = '0' + sec;
-    }
-    var message = min.toString() + ':' + sec;
-    timeDisplay.innerHTML = message;
-
-    if (secondsRemaining === 0) {
-
-        setTimeout(popup, 200);
-        audioPlay();
-        clearInterval(intervalHandle);
-    }
-    secondsRemaining--;
-    clearInterval(tick2);
+  if (remaining === 0) {
+    clearInterval(interval);
+    const next = session === focus ? rest : focus;
+    promptTitle.textContent = session.done;
+    nextButton.textContent = `Start ${next.minutes}-minute ${next.label.toLowerCase()}`;
+    promptDialog.showModal();
+    // The prompt still works when the browser blocks audio playback.
+    session.alarm.play().catch(() => {});
+  }
 }
 
-function startCountdown() {
-    // minutes for timer №1
-    var minutes = 52;
-    if (isNaN(minutes)) {
-        alert("Please enter a number!");
-        return;
-    }
-    secondsRemaining = minutes * 60;
-    intervalHandle = setInterval(tick, 1000);
-
-
+function startSession() {
+  phase.textContent = session.label;
+  deadline = Date.now() + session.minutes * 60_000;
+  interval = setInterval(tick, 1000);
+  tick();
+  phase.focus();
 }
-function tick2() {
 
-    var timeDisplay2 = document.getElementById('time2');
+startButton.addEventListener(
+  "click",
+  () => {
+    startButton.hidden = true;
+    countdown.hidden = false;
+    startSession();
+  },
+  { once: true },
+);
 
-    var min = Math.floor(secondsRemaining / 60);
-    var sec = secondsRemaining - (min * 60);
+// Keep the next session available until the user starts it.
+promptDialog.addEventListener("cancel", (event) => event.preventDefault());
 
-    if (sec < 10) {
-        sec = '0' + sec;
-    }
-
-    var message = min.toString() + ':' + sec;
-
-    timeDisplay2.innerHTML = message;
-
-    if (secondsRemaining === 0) {
-
-        setTimeout(popup2, 200);
-        audioPlay2();
-        clearInterval(intervalHandle);
-    }
-    secondsRemaining--;
-    clearInterval(tick);
-}
-function startCountdown2() {
-    // minutes for timer №2
-    var minutes = 17;
-    if (isNaN(minutes)) {
-        alert("Please enter a number!");
-        return;
-    }
-
-    secondsRemaining = minutes * 60;
-    intervalHandle = setInterval(tick2, 1000);
-    $("#time").fadeOut(10);
-    $("#time2").fadeIn(300);
-    $(".page-wrapper").fadeOut(300);
-    audio.pause();
-    audio2.load();
-    audio2.volume = 1.0;
-
-}
-$('.button-circle').on('click', function(){
-    startCountdown();
-    $(this).fadeOut(1500);
-    audio.load();
-    audio2.load();
+nextButton.addEventListener("click", () => {
+  session.alarm.pause();
+  session.alarm.currentTime = 0;
+  session = session === focus ? rest : focus;
+  promptDialog.close();
+  startSession();
 });
-
-$('.ok').on('click', function(){
-    startCountdown2();
-
-});
-$('.ok2').on('click', function(){
-    $(".page-wrapper2").fadeOut(200);
-    $("#time2").fadeOut(200);
-    $("#time").fadeIn(300);
-
-    startCountdown();
-    audio2.pause();
-});
-function popup() {
-    $(".page-wrapper").fadeIn(300);
-}
-function popup2() {
-    $(".page-wrapper2").fadeIn(400);
-}
-
-var audio = $('#clickSound')[0];
-function audioPlay() {
-    audio.play();
-}
-var audio2 = $("#clickSound2")[0];
-function audioPlay2() {
-    audio2.play();
-    audio2.volume = 1.0;
-
-};

@@ -1,78 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-  	<meta name="description" content="﻿Fōkasu">
-    <meta name="author" content="Unknown">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A 52-minute focus timer with 17-minute breaks." />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="assets/images/favicon-96x96.png" />
 
-    <!--<meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-
-    <meta name="apple-mobile-web-app-title" content="Add to Home">-->
-
-    <link rel="shortcut icon" sizes="16x16" href="imgs/icon-16x16.png">
-    <link rel="shortcut icon" sizes="196x196" href="imgs/icon-196x196.png">
-    <link rel="apple-touch-icon-precomposed" href="imgs/icon-152x152.png">
-
-    <!--<link rel="stylesheet" type="text/css" href="css/addtohomescreen.css">
-    <script src="src/addtohomescreen.js"></script>
-    <script>
-        addToHomescreen();
-    </script>-->
     <title>Fōkasu</title>
-    <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-<div class="button-circle">
-    Start
-</div>
-<h1 id="time"></h1>
-<div id="time2"></div>
-<div class="page-wrapper">
-    <div class="pop">
-        <span>✖</span>
-         <!--Title text for popup №1-->
-        <h2>Take A Break!</h2>
-        <!--paragraph text for popup №1-->
-        <p>Time for an effective break. Start your 17 minute break now!</p>
-        <div class="ok">Ok</div>
-    </div>
-
-</div>
-<div class="page-wrapper2">
-    <div class="pop2">
-        <span>✖</span>
-        <!--Title text for popup №2-->
-        <h2>Back To Work!</h2>
-        <!--paragraph text for popup №2-->
-        <p>Break time is over. It's back to business. Get to work for 52 minutes!</p>
-        <div class="ok2">Ok</div>
-    </div>
-</div>
-<audio id="clickSound" loop>
-    <!--Change the name for popup №1! -->
-    <!--you need to replace "alarm" name that you copied-->
-    <source src="audio/alarm.mp3">
-</audio>
-<audio id="clickSound2" loop>
-    <!--Change the name for popup №2! -->
-    <!--you need to replace "Chip" -->
-    <source src="audio/Chip.mp3">
-</audio>
-<audio>
-    Audio not supported.
-</audio>
-
-<script src="js/jquery.min.js"></script>
-<script type="text/javascript" src="js/timer.js"></script>
-
-<footer>
-
-<div class ="footer">
-</footer>
-</body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;700&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script defer src="assets/js/timer.js"></script>
+  </head>
+  <body>
+    <main>
+      <button id="start" type="button">Start</button>
+      <section id="countdown" hidden>
+        <h1 id="phase" tabindex="-1"></h1>
+        <p id="time" role="timer" aria-label="Time remaining"></p>
+      </section>
+    </main>
+    <dialog id="prompt" aria-labelledby="prompt-title">
+      <h2 id="prompt-title"></h2>
+      <button id="next" type="button" autofocus></button>
+    </dialog>
+    <audio id="focus-alarm" src="assets/audio/alarm.mp3" preload="auto" loop></audio>
+    <audio id="break-alarm" src="assets/audio/Chip.mp3" preload="auto" loop></audio>
+  </body>
 </html>
