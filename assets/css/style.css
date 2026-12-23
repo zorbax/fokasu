@@ -1,0 +1,71 @@
+body {
+    margin: 0;
+    background: #f0eff5;
+    color: #242424;
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+main {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    place-items: center;
+    text-align: center;
+}
+
+button {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 2px solid #236034;
+    outline-offset: 4px;
+}
+
+#start {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: white;
+    color: #236034;
+    font-size: 2rem;
+}
+
+#phase {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+#time {
+    margin: 0;
+    font-size: clamp(3rem, 16vw, 5rem);
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+}
+
+dialog {
+    box-sizing: border-box;
+    max-width: calc(100% - 2rem);
+    padding: 1.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 50%);
+}
+
+dialog h2 {
+    margin: 0 0 1rem;
+}
+
+#next {
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    background: #236034;
+    color: white;
+}
